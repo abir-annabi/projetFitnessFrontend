@@ -7,6 +7,8 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
+    margin-left: 30%;
+ 
 }
 
 .login-root {
@@ -14,6 +16,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+
+    
 }
 
 .formbg-outer {
