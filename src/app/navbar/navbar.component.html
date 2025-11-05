@@ -1,69 +1,28 @@
-<!-- Navbar -->
-<nav id="navbar" *ngIf="showNavbar">
-  <ul class="navbar-items flexbox-col">
-    <li class="navbar-logo flexbox-left">
-      <a class="navbar-item-inner flexbox" >
-        <img src="/assets/images/icon-removebg-preview.png" width="200">
-      </a>
-      <span class="user-name">{{ userName }}</span> 
-    </li>
-    <li class="navbar-item flexbox-left" >
-      <a class="navbar-item-inner flexbox-left" routerLink="/home">
-        <div class="navbar-item-inner-icon-wrapper flexbox">
-          <img src="/assets/images/2-removebg-preview.png" width="100px">
-        </div>
-        <span class="link-text">{{ 'Home' | translate }}</span>
-      </a>
-    </li>
-    <li class="navbar-item flexbox-left" *ngIf="isAdmin">
-      <a class="navbar-item-inner flexbox-left" routerLink="/gestUsers">
-        <div class="navbar-item-inner-icon-wrapper flexbox">
-          <img src="/assets/images/4-removebg-preview.png" width="100px" >
-        </div>
-        <span class="link-text">{{ 'GestUsers' | translate }}</span>
-      </a>
-    </li>
-    <li class="navbar-item flexbox-left" *ngIf="isAdmin">
-      <a class="navbar-item-inner flexbox-left" routerLink="/gestStruct">
-        <div class="navbar-item-inner-icon-wrapper flexbox">
-          <img src="/assets/images/8-removebg-preview.png" width="100px" >
-        </div>
-        <span class="link-text">{{ 'GestStructures' | translate }}</span>
-      </a>
-    </li>
-    
-    <li class="navbar-item flexbox-left" *ngIf="isAdmin">
-      <a class="navbar-item-inner flexbox-left" routerLink="/gestType">
-        <div class="navbar-item-inner-icon-wrapper flexbox">
-          <img src="/assets/images/municipal-removebg-preview.png" width="100px" >
-        </div>
-        <span class="link-text">{{ 'GestTypeStructures' | translate }}</span>
-      </a>
-    </li>
-    <li class="navbar-item flexbox-left" *ngIf="isAdmin">
-      <a class="navbar-item-inner flexbox-left" routerLink="/gestSign">
-        <div class="navbar-item-inner-icon-wrapper flexbox">
-          <img src="/assets/images/6-removebg-preview.png" width="100px" >
-        </div>
-        <span class="link-text">{{ 'GestSignataires' | translate }}</span>
-      </a>
-    </li>
-  
-    <li class="navbar-item flexbox-left" *ngIf="isAdmin">
-      <a class="navbar-item-inner flexbox-left" routerLink="/gestTypedemande">
-        <div class="navbar-item-inner-icon-wrapper flexbox">
-          <img src="/assets/images/1000_F_245242050_YeKpxzzutMROyfD1UD6BQLUULLEhQOXo-removebg-preview.png" width="100px" height="30px">
-        </div>
-        <span class="link-text">{{ 'GestTypeDemande' | translate }}</span>
-      </a>
-    </li>
-    <li class="navbar-item flexbox-left">
-      <a class="navbar-item-inner flexbox-left" (click)="logout()">
-        <div class="navbar-item-inner-icon-wrapper flexbox">
-          <img src="/assets/images/3-removebg-preview.png" width="100px" >
-        </div>
-        <span class="link-text">{{ 'Logout' | translate }}</span>
-      </a>
-    </li>
-  </ul>
+<nav class="navbar" *ngIf="showNavbar">
+  <div class="nav-inner">
+    <!-- LOGO -->
+    <div class="nav-left">
+      <div class="logo-box">
+        <img src="/assets/images/sport.jpg" alt="Logo" />
+        <span class="brand">Health<span>Era</span></span>
+      </div>
+    </div>
+
+    <!-- LINKS -->
+    <div class="nav-links">
+      <a routerLink="/home" routerLinkActive="active"><i class="bi bi-house"></i><span>Home</span></a>
+      <a *ngIf="isAdmin" routerLink="/gestUsers" routerLinkActive="active"><i class="bi bi-people"></i><span>Users</span></a>
+    </div>
+
+    <!-- USER -->
+    <div class="nav-right">
+      <div class="user">
+        <span class="hi">👋 Hey,</span>
+        <span class="username">{{ userName }}</span>
+      </div>
+      <button class="logout" (click)="logout()" title="Logout">
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
+    </div>
+  </div>
 </nav>

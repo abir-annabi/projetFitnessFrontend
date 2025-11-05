@@ -1,19 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ 'welcome' | translate }}</title>
-</head>
-<body>
-  <div class="welcome-text">{{ 'welcome_message' | translate }}</div>
-  <div class="welcome-text2">{{ 'app_name' | translate }}</div>
-  <header class="welcome-section">
-    <div class="container">
-      <div class="content">
-        
+<div class="home-container">
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Push Your Limits</h1>
+      <p>Transform your body and mind — join the movement today.</p>
+      <button class="cta-btn">Join Now</button>
+    </div>
+    <div class="hero-overlay"></div>
+  </section>
+
+  <!-- FEATURE SECTION -->
+  <section class="features">
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <i class="bi bi-lightning-charge"></i>
+        <h3>High Intensity</h3>
+        <p>Dynamic training programs designed to build strength, speed, and endurance.</p>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-heart-pulse"></i>
+        <h3>Health Focused</h3>
+        <p>We believe in fitness as a lifestyle — physical, mental, and emotional balance.</p>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-people"></i>
+        <h3>Community</h3>
+        <p>Join a supportive group of athletes pushing each other to be their best.</p>
       </div>
     </div>
-  </header>
-</body>
-</html>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="gallery">
+    <h2 class="section-title">Feel the Energy</h2>
+    <div class="gallery-grid">
+      <img src="/assets/images/sporttt.jpg" alt="training" />
+      <img src="/assets/images/he.jpg" alt="gym" />
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <h2>Start Your Transformation Today</h2>
+    <p>Take control of your goals, join our trainers, and unleash your potential.</p>
+    <button class="cta-btn">Get Started</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Sportify | Train. Perform. Dominate.</p>
+  </footer>
+</div>

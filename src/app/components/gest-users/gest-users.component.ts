@@ -8,26 +8,23 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { CommonModule } from '@angular/common';
 
-import { Table } from 'primeng/table';
 
 import { TagModule } from 'primeng/tag';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { PaginatorModule } from 'primeng/paginator';
-import { FormsModule } from '@angular/forms';
-import { NgForm } from '@angular/forms';
-import { DialogModule } from 'primeng/dialog';  // Pour p-dialog
-import { DropdownModule } from 'primeng/dropdown';  // Pour p-dropdown
+
 
 import { MultiSelectModule } from 'primeng/multiselect';
 import { SelectModule } from 'primeng/select';
 import { TranslateModule } from '@ngx-translate/core';
+import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
   selector: 'app-gest-users',
   templateUrl: './gest-users.component.html',
   styleUrls: ['./gest-users.component.css'],
-  imports: [CommonModule, TableModule, PaginatorModule, InputTextModule, ButtonModule, ConfirmDialogModule, TableModule, TranslateModule,TagModule, IconFieldModule, InputIconModule, MultiSelectModule, SelectModule],
+  imports: [CommonModule, TableModule, PaginatorModule, InputTextModule,TooltipModule, ButtonModule, ConfirmDialogModule, TableModule, TranslateModule,TagModule, IconFieldModule, InputIconModule, MultiSelectModule, SelectModule],
   providers: [ConfirmationService, MessageService]
 })
 export class GestUsersComponent implements OnInit {

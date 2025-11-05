@@ -13,33 +13,7 @@
     padding: 4px;
   }
 
-  
   body{
     background-color: transparent;
-  }
-  
-  app-navbar {
-    width: 85px; /* Largeur initiale */
-    height: 100vh;
-    position: fixed;
-    left: 0;
-    top: 0;
-    transition: width 0.4s ease;
-    
-  }
-  
-  app-navbar:hover {
-    width: 260px;
-  }
-  
-  .main-content {
-    flex-grow: 1; /* Occupe tout l’espace restant */
-    margin-left: 85px; /* Même largeur que la sidebar */
-    padding: 0;
-    transition: margin-left 0.4s ease;
-  }
-  
-  app-navbar:hover + .main-content {
-    margin-left: 260px; /* Ajuste la marge quand la sidebar est étendue */
   }
   
