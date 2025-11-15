@@ -31,16 +31,8 @@ export class AddUserComponent implements OnInit {
       password: ['', [Validators.required, Validators.minLength(8), this.passwordComplexity]], 
       confirmPassword: ['', [Validators.required]], 
       role: ['', Validators.required], // Ajout du champ rôle,
-      structureId: ['', Validators.required]
     }, { validator: this.passwordMatchValidator });
-    this.service.getAllStructures().subscribe(
-      (data) => {
-        this.structures = data;
-      },
-      (error) => {
-        console.error('Erreur lors du chargement des structures', error);
-      }
-    );
+    
     
   }
   

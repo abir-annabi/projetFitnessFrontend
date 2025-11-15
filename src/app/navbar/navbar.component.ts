@@ -18,15 +18,16 @@ export class NavbarComponent implements OnInit {
 
   constructor(private router: Router, private jwtService: JwtService) {}
 
-  ngOnInit(): void {
-    this.checkRole();
-    this.getUserName();
+ngOnInit(): void {
+  this.checkRole();
+  this.getUserName();
+  this.updateNavbarVisibility();
+
+  this.router.events.subscribe(() => {
     this.updateNavbarVisibility();
-    
-    this.router.events.subscribe(() => {
-      this.updateNavbarVisibility();
-    });
-  }
+  });
+}
+
 
   checkRole(): void {
     const role = this.jwtService.getRole();
@@ -53,8 +54,13 @@ export class NavbarComponent implements OnInit {
     this.router.navigate(['/login']);
   }
 
-  updateNavbarVisibility(): void {
-    const hiddenRoutes = ['/login', '/register'];
-    this.showNavbar = !hiddenRoutes.includes(this.router.url);
-  }
+updateNavbarVisibility(): void {
+  const hiddenRoutes = ['/login', '/register'];
+
+  const isLoggedIn = this.jwtService.getToken() !== null;
+
+  // afficher navbar seulement si connecté ET pas sur login/register
+  this.showNavbar = isLoggedIn && !hiddenRoutes.includes(this.router.url);
+}
+
 }

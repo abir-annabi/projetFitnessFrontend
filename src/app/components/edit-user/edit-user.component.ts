@@ -15,7 +15,6 @@ import { CommonModule } from '@angular/common'; // Importez CommonModule
 export class EditUserComponent implements OnInit {
   userId!: number; // ID of the user to edit
   user: any = {}; // To store user information
-  structures: any[] = []; // To store the list of structures
 
   constructor(
     private route: ActivatedRoute,
@@ -27,18 +26,8 @@ export class EditUserComponent implements OnInit {
     // Retrieve the user ID from the route parameters
     this.userId = Number(this.route.snapshot.paramMap.get('id'));
     this.fetchUserDetails();
-    this.fetchStructures(); // Récupérer la liste des structures
   }
 
-  fetchStructures(): void {
-    this.jwtService.getAllStructures().subscribe(
-      (data) => {
-        this.structures = data;
-        console.log('Structures retrieved:', this.structures);
-      },
-      (error) => console.error('Error while fetching structures', error)
-    );
-  }
 
   fetchUserDetails(): void {
     this.jwtService.getUserById(this.userId).subscribe(
@@ -46,10 +35,7 @@ export class EditUserComponent implements OnInit {
         this.user = data;
         console.log('User details retrieved:', this.user);
 
-        // Initialiser la structure si elle est manquante
-        if (!this.user.structure) {
-          this.user.structure = { id: null }; // Initialiser avec une structure vide
-        }
+   
 
         // Initialiser le profil si manquant
         if (!this.user.profile) {

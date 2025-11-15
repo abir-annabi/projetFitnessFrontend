@@ -54,7 +54,6 @@ fetchUsers(): void {
         ...user,
         role: this.mapRole(user.profile.role),
         phoneNumber: user.phoneNumber,
-        structure: user.structure,
       }));
       console.log(this.users); 
       this.totalRecords = this.users.length;

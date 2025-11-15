@@ -39,6 +39,13 @@
     <span *ngIf="loginForm.controls['password'].invalid && (loginForm.controls['password'].dirty || loginForm.controls['password'].touched)" class="block p-error">
       <div *ngIf="loginForm.controls['password'].errors?.['required']">{{ 'PasswordRequired' | translate }}</div>
   </span>
+
+    <!-- Forgot Password Link Added Here -->
+    <div style="text-align: right; margin: 10px 0;">
+      <a routerLink="/forgot-password" style="color: #441752; text-decoration: none; font-size: 14px;">
+        {{ 'Forgot Password?' | translate }}
+      </a>
+    </div>
     
     <p-floatLabel variant="in">
     <div class="form-group" *ngIf="showReCaptcha">
